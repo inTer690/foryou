@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <section id="loading">
+        <div class="loading-wrapper">
+            <img src="img/flower.png" class="loading-flower" alt="Flower">
+            <h1>LOADING YOUR MEMORIES...</h1>
+        </div>
+    </section>
+
+    <section id="lock-screen" class="screen">
+        <div class="lock-box">
+            <p class="lock-title">From: inter <br> For: tong</p>
+            <div class="heart-icon">❤️</div>
+            <div class="passcode-dots" id="dots">••••</div>
+            <div class="keypad">
+                <button class="key" onclick="pressKey('1')">1</button>
+                <button class="key" onclick="pressKey('2')">2</button>
+                <button class="key" onclick="pressKey('3')">3</button>
+                <button class="key" onclick="pressKey('4')">4</button>
+                <button class="key" onclick="pressKey('5')">5</button>
+                <button class="key" onclick="pressKey('6')">6</button>
+                <button class="key" onclick="pressKey('7')">7</button>
+                <button class="key" onclick="pressKey('8')">8</button>
+                <button class="key" onclick="pressKey('9')">9</button>
+                <button class="key" onclick="clearCode()">C</button>
+                <button class="key" onclick="pressKey('0')">0</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="envelope-screen" class="screen hidden">
+        <div class="envelope-wrapper">
+            <div class="envelope" id="envelope-btn">
+                <div class="envelope-flap"></div>
+                <div class="envelope-paper">
+                    <p>Open Me ❤️</p>
+                </div>
+            </div>
+            <p class="tap-hint">Tap to open the envelope</p>
+        </div>
+    </section>
+
+    <main id="main" class="hidden">
+        
+        <div id="music-player-container">
+            <button id="music-toggle" class="cd-playing">
+                <div class="cd-center"></div>
+            </button>
+            <span class="music-status-text">MUSIC: ON</span>
+        </div>
+
+        <div id="flower-container"></div>
+
+        <div class="scrapbook-horizontal">
+            <div class="scrollable-content">
+                
+                <div class="ribbon-decor">
+                    <img src="img/star.png" class="decor-star-mini" alt="star">
+                    ✨ MEMORIES OF US ✨
+                    <img src="img/heart.png" class="decor-heart-mini" alt="heart">
+                </div>
+
+                <div class="card youtube-card">
+                    <iframe width="100%" height="380" src="https://www.youtube.com/embed/lsJjlJ-NAq8?si=8YmYLn1QUjKiU2-U" frameborder="0" allowfullscreen></iframe>
+                </div>
+
+                <div class="favorite-text">
+                    <span id="typing"></span><span class="cursor">|</span>
+                </div>
+
+                <div class="card spotify-card">
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/3VF5FY85jdhfZ2cqUHVrGD?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+
+                <div class="scratch-area">
+                    
+                    <div class="polaroid item1">
+                        <img src="img/tape.png" class="tape-decor left-tape" alt="tape">
+                        <div class="scratch-wrapper">
+                            <img src="img/photo1.jpg" alt="Photo 1">
+                            <canvas class="scratch-canvas" width="190" height="220"></canvas>
+                        </div>
+                        <img src="img/heart.png" class="sticker-on-photo" alt="heart" onclick="jiggle(this)">
+                    </div>
+
+                    <div class="polaroid item2">
+                        <img src="img/tape.png" class="tape-decor right-tape" alt="tape">
+                        <div class="scratch-wrapper">
+                            <img src="img/photo2.jpg" alt="Photo 2">
+                            <canvas class="scratch-canvas" width="190" height="220"></canvas>
+                        </div>
+                        <img src="img/star.png" class="sticker-on-photo btn-star" alt="star" onclick="jiggle(this)">
+                    </div>
+
+                    <div class="polaroid item3">
+                        <img src="img/tape.png" class="tape-decor left-tape" alt="tape">
+                        <div class="scratch-wrapper">
+                            <img src="img/photo3.jpg" alt="Photo 3">
+                            <canvas class="scratch-canvas" width="190" height="220"></canvas>
+                        </div>
+                        <img src="img/heart.png" class="sticker-on-photo" alt="heart" onclick="jiggle(this)">
+                    </div>
+
+                    <div class="polaroid item4">
+                        <img src="img/tape.png" class="tape-decor right-tape" alt="tape">
+                        <div class="scratch-wrapper">
+                            <img src="img/photo4.jpg" alt="Photo 4">
+                            <canvas class="scratch-canvas" width="190" height="220"></canvas>
+                        </div>
+                        <img src="img/star.png" class="sticker-on-photo btn-star" alt="star" onclick="jiggle(this)">
+                    </div>
+
+                </div>
+
+                <div class="card letter-card">
+                    <p class="letter-info">From : inTer <br> For : tong</p>
+                    <p class="letter-text">
+                        love you ขอตังกินหนมหน่อย อิอิอิอิ 💗 
+                    </p>
+                    <div class="wax-seal">❤️</div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <audio id="bgm" loop><source src="music/song.mp3" type="audio/mpeg"></audio>
+    <audio id="pageSound"><source src="music/musicpage.mp3" type="audio/mpeg"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
